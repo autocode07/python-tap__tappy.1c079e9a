@@ -57,13 +57,12 @@ class TAPTestResult(TextTestResult):
         self.tracker.add_skip(self._cls_name(test), self._description(test), reason)
 
     def addExpectedFailure(self, test, err):
+        """TODO: Implement this function"""
         super(TAPTestResult, self).addExpectedFailure(test, err)
-        diagnostics = formatter.format_exception(err)
-        self.tracker.add_not_ok(
+        self.tracker.add_ok(
             self._cls_name(test),
             self._description(test),
             "TODO {}".format(_("(expected failure)")),
-            diagnostics=diagnostics,
         )
 
     def addUnexpectedSuccess(self, test):
