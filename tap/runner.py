@@ -117,9 +117,7 @@ class TAPTestRunner(TextTestRunner):
 
         The test runner default output will be suppressed in favor of TAP.
         """
-        self.stream = _WritelnDecorator(open(os.devnull, "w"))
-        _tracker.streaming = streaming
-        _tracker.stream = sys.stdout
+        self.streaming = streaming
 
     def _makeResult(self):
         result = self.resultclass(self.stream, self.descriptions, self.verbosity)
